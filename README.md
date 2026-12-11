@@ -28,7 +28,16 @@ Implemented capabilities include:
 - architecture guards for domain and application dependencies;
 - end-to-end acceptance coverage through the composed application.
 
-The current test suite contains 330 passing tests.
+The current test suite contains 340 passing tests.
+
+## Preview Roadmap
+
+TITAN Preview v0.1 is the next product milestone: a local browser interface for
+the implemented investigation workflow. Its accepted scope and delivery plan
+are documented in [TITAN Preview v0.1](docs/PREVIEW_V0_1.md).
+
+The preview remains an outer adapter. TITAN Core stays independent from HTTP,
+web frameworks, templates, and browser technology.
 
 ## Architecture
 

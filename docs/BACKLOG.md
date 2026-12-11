@@ -440,13 +440,26 @@ Build a clean, test-driven Domain-Driven Design investment research engine.
 | CORE-148 | Find Latest Assessment for Thesis | Done |
 | CORE-149 | Add Latest Assessment Use Case | Done |
 
+## Epic 44 — TITAN Preview v0.1
+
+| ID | Story | Status |
+| --- | --- | --- |
+| CORE-150 | Define TITAN Preview v0.1 | Done |
+| CORE-151 | Establish Local Web Adapter | Planned |
+| CORE-152 | Deliver Investigation List and Creation | Planned |
+| CORE-153 | Deliver Investigation Workspace and Lifecycle | Planned |
+| CORE-154 | Deliver Hypothesis and Evidence Workflow | Planned |
+| CORE-155 | Deliver Claims, Interpretations, and Theses | Planned |
+| CORE-156 | Deliver Assessments and Latest Assessment | Planned |
+| CORE-157 | Validate and Package Preview v0.1 | Planned |
+
 ## Current Story
 
 No CORE story is currently active.
 
-CORE-149 — Add Latest Assessment Use Case is complete.
+CORE-150 — Define TITAN Preview v0.1 is complete.
 
-The application now exposes aggregate-owned latest-assessment lookup without
-duplicating chronology rules or introducing a write transaction.
+The local browser experience, adapter boundary, supported workflow, non-goals,
+delivery plan, and objective completion criteria are now explicit.
 
-CORE-149 validation passed 340 tests and all local quality gates.
+CORE-150 validation passed 340 tests and all local quality gates.
