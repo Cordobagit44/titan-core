@@ -13,6 +13,7 @@ DIRECT_REPOSITORY_MODULES = {
 ALLOWED_DIRECT_REPOSITORY_DEPENDENCIES = {
     "domain_event_repository.py",
     "get_investigation.py",
+    "get_latest_assessment.py",
     "in_memory_domain_event_repository.py",
     "in_memory_investigation_repository.py",
     "investigation_repository.py",

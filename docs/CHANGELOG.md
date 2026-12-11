@@ -4,6 +4,31 @@ This document summarizes the functional evolution of TITAN Core.
 
 It complements the Git history and the functional specifications by providing a concise overview of completed stories.
 
+## CORE-149 — Add Latest Assessment Use Case
+
+### Added
+
+- Read-only `GetLatestAssessment` application use case
+- Composition-root exposure through `TitanApplication.get_latest_assessment`
+- SQLite-backed coverage for retrieving the latest persisted assessment
+
+### Architectural Notes
+
+- The application coordinates investigation lookup through the repository
+- Assessment chronology and tie-breaking remain owned by the aggregate
+- The query does not save state, emit events, or require a Unit of Work
+
+### Validation
+
+- Latest-assessment application behavior — passed
+- SQLite-backed composition coverage — passed
+- pytest — 340 passed
+- Ruff lint — passed
+- Ruff format — passed
+- mypy — passed
+
+---
+
 ## CORE-148 — Find Latest Assessment for Thesis
 
 ### Added
