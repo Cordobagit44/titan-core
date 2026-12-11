@@ -583,10 +583,10 @@ historical conversation is not automatically an accepted current requirement.
 
 ## Current Development State
 
-State after CORE-149 implementation:
+State after CORE-150 definition:
 
-- last completed story: `CORE-149 — Add Latest Assessment Use Case`;
-- latest integrated baseline before CORE-149: `059278b — CORE-148: find latest assessment for thesis`;
+- last completed story: `CORE-150 — Define TITAN Preview v0.1`;
+- latest integrated baseline before CORE-150: `0994303 — CORE-149: add latest assessment use case`;
 - GitHub's configured default branch is `main`;
 - current validated suite: 340 passing tests;
 - Ruff lint: passing;
@@ -683,8 +683,9 @@ State after CORE-149 implementation:
   Outbox, CLI,
   HTTP API, or AI provider integration is implemented.
 
-CORE-149 exposes aggregate-owned assessment chronology through a read-only
-application use case without introducing scoring or automated conclusions.
+CORE-150 defines the first browser-visible milestone as a local web adapter over
+the public application surface, with an explicit workflow, product boundary,
+delivery sequence, and completion criteria.
 
 ---
 
@@ -732,18 +733,17 @@ must not be used to justify premature implementation.
 
 ## Next Development Step
 
-After CORE-149 is complete, do not infer CORE-150 solely from the conceptual
-roadmap.
+After CORE-150 is complete, implement the accepted Preview v0.1 plan one bounded
+story at a time.
 
-Before defining the next story:
+Before implementing the next story:
 
 1. verify `main` and CI state;
 2. review `BACKLOG.md`, `CHANGELOG.md`, and recent specifications;
 3. inspect the current domain, application, persistence, and acceptance tests;
-4. identify the smallest demonstrated reasoning capability that should come
-   next;
-5. define CORE-150 explicitly;
-6. write its specification before production implementation.
+4. review the accepted Preview v0.1 scope and ADR-001;
+5. implement CORE-151 as the local web-adapter foundation;
+6. preserve the boundary recorded in ADR-001.
 
 Potential future reasoning concepts remain candidates until a concrete domain
 need is established.

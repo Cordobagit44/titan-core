@@ -4,6 +4,33 @@ This document summarizes the functional evolution of TITAN Core.
 
 It complements the Git history and the functional specifications by providing a concise overview of completed stories.
 
+## CORE-150 — Define TITAN Preview v0.1
+
+### Added
+
+- Product scope and complete workflow for the first browser-visible preview
+- Screen inventory, experience expectations, non-goals, and completion criteria
+- Delivery plan covering CORE-151 through CORE-157
+- ADR-001 establishing the local web adapter boundary
+
+### Architectural Notes
+
+- The preview will call only the public `TitanApplication` surface
+- Domain and application layers remain independent of web technology
+- Framework selection and runtime dependencies remain deferred to CORE-151
+- Preview v0.1 is local-only, single-user, and SQLite-backed
+
+### Validation
+
+- Preview scope and workflow review — passed
+- Architecture-boundary ADR review — passed
+- pytest — 340 passed
+- Ruff lint — passed
+- Ruff format — passed
+- mypy — passed
+
+---
+
 ## CORE-149 — Add Latest Assessment Use Case
 
 ### Added
