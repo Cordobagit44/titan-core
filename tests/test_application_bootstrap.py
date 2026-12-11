@@ -66,8 +66,38 @@ def test_bootstrap_exposes_application_use_cases(
     assert callable(application.close_investigation)
     assert callable(application.reopen_investigation)
     assert callable(application.get_investigation)
+    assert callable(application.get_latest_assessment)
     assert callable(application.list_investigations)
 
+    application.close()
+
+
+def test_bootstrap_exposes_latest_persisted_assessment(
+    tmp_path: Path,
+) -> None:
+    application = bootstrap(str(tmp_path / "titan.db"))
+    investigation = application.create_investigation(
+        title="Mars anomaly",
+        purpose="Evaluate evidence",
+    )
+    thesis = application.add_thesis(
+        investigation.id,
+        "The anomaly is geological.",
+    )
+    application.add_assessment(
+        investigation.id,
+        thesis.id,
+        "The initial evidence is limited.",
+    )
+    latest = application.add_assessment(
+        investigation.id,
+        thesis.id,
+        "New evidence strengthens the thesis.",
+    )
+
+    found = application.get_latest_assessment(investigation.id, thesis.id)
+
+    assert found == latest
     application.close()
 
 

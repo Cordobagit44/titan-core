@@ -438,14 +438,15 @@ Build a clean, test-driven Domain-Driven Design investment research engine.
 | CORE-146 | Preserve Assessment Timestamp in Domain Event | Done |
 | CORE-147 | Cover Assessment Chronology Acceptance | Done |
 | CORE-148 | Find Latest Assessment for Thesis | Done |
+| CORE-149 | Add Latest Assessment Use Case | Done |
 
 ## Current Story
 
 No CORE story is currently active.
 
-CORE-148 — Find Latest Assessment for Thesis is complete.
+CORE-149 — Add Latest Assessment Use Case is complete.
 
-The investigation can now resolve the latest assessment for an owned thesis by
-chronology, with deterministic attachment-order tie-breaking.
+The application now exposes aggregate-owned latest-assessment lookup without
+duplicating chronology rules or introducing a write transaction.
 
-CORE-148 validation passed 335 tests and all local quality gates.
+CORE-149 validation passed 340 tests and all local quality gates.

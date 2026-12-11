@@ -264,6 +264,7 @@ The composition root currently exposes:
 - `close_investigation`
 - `reopen_investigation`
 - `get_investigation`
+- `get_latest_assessment`
 - `list_investigations`
 - `add_hypothesis`
 - `remove_hypothesis`

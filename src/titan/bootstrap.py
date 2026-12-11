@@ -13,6 +13,7 @@ from titan.application.close_investigation import CloseInvestigation
 from titan.application.confirm_hypothesis import ConfirmHypothesis
 from titan.application.create_investigation import CreateInvestigation
 from titan.application.get_investigation import GetInvestigation
+from titan.application.get_latest_assessment import GetLatestAssessment
 from titan.application.list_investigations import ListInvestigations
 from titan.application.reject_hypothesis import RejectHypothesis
 from titan.application.remove_hypothesis import RemoveHypothesis
@@ -38,6 +39,7 @@ class TitanApplication:
     close_investigation: CloseInvestigation
     reopen_investigation: ReopenInvestigation
     get_investigation: GetInvestigation
+    get_latest_assessment: GetLatestAssessment
     list_investigations: ListInvestigations
     _unit_of_work: SqliteUnitOfWork
 
@@ -97,6 +99,9 @@ def bootstrap(
             unit_of_work,
         ),
         get_investigation=GetInvestigation(
+            investigations,
+        ),
+        get_latest_assessment=GetLatestAssessment(
             investigations,
         ),
         list_investigations=ListInvestigations(
