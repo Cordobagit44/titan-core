@@ -208,6 +208,24 @@ class Investigation(Entity[DomainEvent]):
     def assessments(self) -> tuple[Assessment, ...]:
         return tuple(self._assessments)
 
+    def latest_assessment_for(self, thesis_id: ThesisId) -> Assessment | None:
+        if not any(thesis.id == thesis_id for thesis in self._theses):
+            raise LookupError("thesis not found")
+
+        matching_assessments = [
+            (attachment_order, assessment)
+            for attachment_order, assessment in enumerate(self._assessments)
+            if assessment.thesis_id == thesis_id
+        ]
+
+        if not matching_assessments:
+            return None
+
+        return max(
+            matching_assessments,
+            key=lambda attached: (attached[1].recorded_at, attached[0]),
+        )[1]
+
     def add_assessment(self, assessment: Assessment) -> None:
         if self.status is InvestigationStatus.CLOSED:
             raise ValueError("investigation is closed")
