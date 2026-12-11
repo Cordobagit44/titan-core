@@ -4,6 +4,31 @@ This document summarizes the functional evolution of TITAN Core.
 
 It complements the Git history and the functional specifications by providing a concise overview of completed stories.
 
+## CORE-148 — Find Latest Assessment for Thesis
+
+### Added
+
+- Read-only `Investigation.latest_assessment_for(thesis_id)` lookup
+- Chronological selection using the greatest assessment timestamp
+- Deterministic attachment-order tie-breaking for equal timestamps
+- Explicit rejection of thesis identities not owned by the investigation
+
+### Architectural Notes
+
+- The aggregate remains the authority for assessment chronology
+- The query is available for closed investigations and emits no domain events
+- No score, verdict, confidence value, or automatic decision was introduced
+
+### Validation
+
+- Latest-assessment domain behavior — passed
+- pytest — 335 passed
+- Ruff lint — passed
+- Ruff format — passed
+- mypy — passed
+
+---
+
 ## CORE-147 — Cover Assessment Chronology Acceptance
 
 ### Changed

@@ -38,4 +38,8 @@ the authority for resolving the latest narrative evaluation.
 
 ## Validation
 
-Pending implementation and CI.
+- Latest-assessment domain behavior — passed
+- pytest — 335 passed
+- Ruff lint — passed
+- Ruff format — passed
+- mypy — passed

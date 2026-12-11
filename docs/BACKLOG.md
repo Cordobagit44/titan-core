@@ -437,14 +437,15 @@ Build a clean, test-driven Domain-Driven Design investment research engine.
 | CORE-145 | Record Assessment Timestamp | Done |
 | CORE-146 | Preserve Assessment Timestamp in Domain Event | Done |
 | CORE-147 | Cover Assessment Chronology Acceptance | Done |
+| CORE-148 | Find Latest Assessment for Thesis | Done |
 
 ## Current Story
 
 No CORE story is currently active.
 
-CORE-147 — Cover Assessment Chronology Acceptance is complete.
+CORE-148 — Find Latest Assessment for Thesis is complete.
 
-The composed public workflow now proves exact assessment timestamp preservation
-through application shutdown, SQLite reconstruction, and listing.
+The investigation can now resolve the latest assessment for an owned thesis by
+chronology, with deterministic attachment-order tie-breaking.
 
-CORE-147 validation passed 330 tests and the complete GitHub Actions quality gate.
+CORE-148 validation passed 335 tests and all local quality gates.

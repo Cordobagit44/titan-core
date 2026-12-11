@@ -583,10 +583,10 @@ historical conversation is not automatically an accepted current requirement.
 
 ## Current Development State
 
-State after CORE-147 implementation:
+State after CORE-148 implementation:
 
-- last completed story: `CORE-147 — Cover Assessment Chronology Acceptance`;
-- latest integrated baseline before CORE-147: `8aa8aef — CORE-146: preserve assessment timestamp in domain event`;
+- last completed story: `CORE-148 — Find Latest Assessment for Thesis`;
+- latest integrated baseline before CORE-148: `c6fd2f2 — CORE-147: cover assessment chronology acceptance`;
 - GitHub's configured default branch is `main`;
 - current validated suite: 315 passing tests;
 - Ruff lint: passing;
@@ -651,7 +651,9 @@ State after CORE-147 implementation:
   `AssessmentAdded` carries the same timestamp and the SQLite event store
   preserves it with legacy migration and contextual payload diagnostics; the
   composed application workflow proves exact timestamp preservation across a
-  real SQLite-backed restart and listing; the composed acceptance workflow verifies claim
+  real SQLite-backed restart and listing; the investigation resolves the latest
+  assessment for an owned thesis by timestamp and uses attachment order as a
+  deterministic tie-breaker without mutating state; the composed acceptance workflow verifies claim
   reconstruction after a real SQLite-backed application restart;
   an immutable `Interpretation` model connects one claim to one hypothesis with
   an explicit rationale; pending hypotheses own interpretations and validate
@@ -679,8 +681,8 @@ State after CORE-147 implementation:
   Outbox, CLI,
   HTTP API, or AI provider integration is implemented.
 
-CORE-147 completes public workflow proof for assessment chronology without
-introducing production behavior, scoring, or automated conclusions.
+CORE-148 exposes aggregate-owned assessment chronology as a read-only query
+without introducing scoring or automated conclusions.
 
 ---
 
@@ -728,7 +730,7 @@ must not be used to justify premature implementation.
 
 ## Next Development Step
 
-After CORE-147 is complete, do not infer CORE-148 solely from the conceptual
+After CORE-148 is complete, do not infer CORE-149 solely from the conceptual
 roadmap.
 
 Before defining the next story:
@@ -738,7 +740,7 @@ Before defining the next story:
 3. inspect the current domain, application, persistence, and acceptance tests;
 4. identify the smallest demonstrated reasoning capability that should come
    next;
-5. define CORE-148 explicitly;
+5. define CORE-149 explicitly;
 6. write its specification before production implementation.
 
 Potential future reasoning concepts remain candidates until a concrete domain
